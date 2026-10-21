@@ -85,13 +85,25 @@ h1{
   font-size:.85rem; cursor:pointer; margin-top:4px; padding:6px;
 }
 .endscreen h1{ margin-bottom:14px; }
+select{ width:100%; padding:14px 16px; border-radius:14px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font-family:"Work Sans",sans-serif; font-size:1rem; }
+.reveal{ background:var(--moss-soft); border-radius:18px; padding:18px; margin:0 0 22px; text-align:center; }
+.reveal .title-word{ font-size:1.3rem; margin-bottom:8px; }
+.finish-btn{ margin-top:4px; }
 </style>
 </head>
 <body>
 
 <div class="card" id="setupScreen">
   <h1>Dígalo con mímica</h1>
-  <p class="subtitle">Cine y series árabes (y del mundo árabe)</p>
+  <p class="subtitle">Películas y series para actuar sin hablar</p>
+
+  <div class="field">
+    <label for="themeSel">Temática</label>
+    <select id="themeSel">
+      <option value="oriente">Medio Oriente y mundo árabe</option>
+      <option value="rusia">URSS (Unión Soviética)</option>
+    </select>
+  </div>
 
   <div class="field">
     <label>Cantidad de equipos</label>
@@ -128,8 +140,8 @@ h1{
   </div>
 
   <div class="stage hidden" id="stageTimer">
+    <p class="title-word" id="timerTitle">—</p>
     <p class="timer" id="timerText">1:00</p>
-    <p style="color:var(--ink-soft); font-size:.9rem;">¡A actuar!</p>
   </div>
 
   <div class="actions" id="actionsPreDraw">
@@ -140,12 +152,20 @@ h1{
     <button class="btn btn-gold" onclick="beginTimer()">Comenzar</button>
     <button class="skip-link" onclick="drawTitle()">Es muy difícil. Dame otra</button>
   </div>
+
+  <div class="actions hidden" id="actionsTimer">
+    <button class="btn btn-primary finish-btn" onclick="onTimeUp(true)">¡Lo adivinaron! Terminar</button>
+  </div>
 </div>
 
 <div class="card hidden" id="timeUpScreen">
-  <h1>¡Se acabó el tiempo!</h1>
+  <h1 id="timeUpTitle">¡Se acabó el tiempo!</h1>
+  <div class="reveal">
+    <p class="title-word" id="revealTitle">—</p>
+    <p class="title-detail" id="revealDetail" style="margin:0 auto;">—</p>
+  </div>
   <p class="subtitle" id="nextTeamLabel">Le toca a Equipo 2</p>
-  <button class="btn btn-primary" onclick="nextTurn()">Continuar</button>
+  <button class="btn btn-primary" id="nextBtn" onclick="nextTurn()">Continuar</button>
 </div>
 
 <div class="card hidden endscreen" id="endScreen">
@@ -155,7 +175,7 @@ h1{
 </div>
 
 <script>
-const TITLES = [
+const TITLES_ORIENTE = [
 ["Aladdín","Película animada de Disney (1992) ambientada en la ciudad ficticia de Agrabah."],
 ["El Príncipe de Egipto","Animada (1998), cuenta la historia de Moisés en el Antiguo Egipto."],
 ["Simbad: la leyenda de los siete mares","Película animada de 2003 sobre el legendario marinero árabe."],
@@ -193,10 +213,74 @@ const TITLES = [
 ["La Reina del Desierto","Película de 2015 sobre Gertrude Bell y Medio Oriente."],
 ["El Ladrón de Bagdad","Clásico de aventuras de 1940 inspirado en Las Mil y Una Noches."],
 ["300","Película sobre la batalla de las Termópilas, ambientada en el antiguo Medio Oriente."],
-["Un Profeta","Película francesa (2009) sobre un joven árabe en prisión, ganadora en Cannes."]
+["Un Profeta","Película francesa (2009) sobre un joven árabe en prisión, ganadora en Cannes."],
+["El Paciente Inglés","Drama de 1996 ambientado en el desierto del norte de África durante la Segunda Guerra Mundial; ganó nueve Oscars."],
+["El Rey Escorpión","Película de aventuras de 2002 con Dwayne Johnson, derivada de La Momia."],
+["Una Noche en el Museo: El Secreto del Faraón","Tercera película de la saga (2014); la trama gira en torno a la tablilla de un faraón egipcio."],
+["Duna","Película de ciencia ficción (2021) ambientada en un planeta desértico, inspirada en culturas del mundo árabe."],
+["El Francotirador","Película de 2014 basada en la vida de un francotirador de la guerra de Irak."],
+["Traicionada","Telenovela turca que fue un gran éxito de rating en Telefe."],
+["Fugitiva","Telenovela turca (2018) emitida por Telefe."],
+["Alas Rotas","Telenovela turca estrenada en Telefe en 2020."],
+["Soñar Contigo","Comedia romántica turca protagonizada por Can Yaman, emitida por Telefe."],
+["Guerra de Rosas","Telenovela turca emitida por Telefe."]
 ];
 
-let TEAMS=2, ROUNDS=5, turnIndex=0, remainingCards=[], timerInterval=null;
+const TITLES_RUSIA = [
+["Anastasia","Película animada (1997) inspirada en la leyenda de la hija del último zar."],
+["Doctor Zhivago","Clásico de 1965 ambientado durante la Revolución rusa."],
+["Ana Karenina","Adaptación de la novela de Tolstói; una versión de 2012 tuvo a Keira Knightley."],
+["Guerra y Paz","Adaptación de la novela de Tolstói sobre la Rusia de las guerras napoleónicas."],
+["Nicolás y Alejandra","Película de 1971 sobre los últimos zares de Rusia."],
+["Moscú no cree en lágrimas","Película soviética que ganó el Oscar a mejor película extranjera en 1981."],
+["El Acorazado Potemkin","Clásico del cine mudo soviético (1925), dirigido por Eisenstein."],
+["Leviatán","Película rusa nominada al Oscar a mejor película extranjera (2014)."],
+["Rocky IV","Película de 1985 en la que Rocky pelea contra el boxeador soviético Ivan Drago."],
+["Creed II","Película de 2018 donde el hijo de Ivan Drago vuelve al ring."],
+["La Caza del Octubre Rojo","Película de 1990 sobre un submarino soviético."],
+["Desde Rusia con Amor","Película de James Bond de 1963."],
+["GoldenEye","Película de James Bond (1995) con Pierce Brosnan; arranca en la Unión Soviética."],
+["Enemigo al Acecho","Película de 2001 sobre francotiradores en la batalla de Stalingrado."],
+["Promesas del Este","Película de 2007 sobre la mafia rusa en Londres, con Viggo Mortensen."],
+["Agente Salt","Película de 2010 con Angelina Jolie, acusada de ser espía rusa."],
+["Gorrión Rojo","Película de 2018 con Jennifer Lawrence como espía rusa."],
+["Viuda Negra","Película de Marvel (2021) sobre Natasha Romanoff, espía de origen ruso."],
+["Tetris","Película de 2023 sobre cómo el famoso videojuego salió de la Unión Soviética."],
+["Chernobyl","Miniserie de HBO (2019) sobre el desastre nuclear de 1986 en la Unión Soviética."],
+["Gambito de Dama","Serie de Netflix (2020) sobre una prodigio del ajedrez que viaja a Moscú a jugar."],
+["Los Americanos","Serie sobre espías soviéticos viviendo en Estados Unidos."],
+["Stranger Things","Serie de Netflix con villanos rusos en las temporadas 3 y 4."],
+["Masha y el Oso","Dibujo animado ruso (2009) muy popular entre los chicos."],
+["Rojos","Película de 1981 de Warren Beatty sobre el periodista John Reed y la Revolución rusa."],
+["Armageddon","Película de 1998 con un cosmonauta ruso en la estación espacial."],
+["Misión Imposible: Protocolo Fantasma","Película de 2011 con una escena famosa en el Kremlin."],
+["Duro de Matar: Un buen día para morir","Película de 2013 ambientada en Moscú."],
+["Cisne Negro","Película de 2010 inspirada en El lago de los cisnes, ballet de Tchaikovsky."],
+["Ninotchka","Comedia de 1939 con Greta Garbo como una funcionaria soviética en París."],
+["Gorky Park","Thriller de 1983 sobre una investigación de asesinatos en Moscú."],
+["El Puente de los Espías","Película de Spielberg (2015) con Tom Hanks, sobre un intercambio de espías en la Guerra Fría."],
+["Trece Días","Película de 2000 sobre la crisis de los misiles de Cuba entre Estados Unidos y la URSS."],
+["K-19","Película de 2002 con Harrison Ford y Liam Neeson, sobre un submarino nuclear soviético."],
+["Rojo Amanecer","Película de 1984 en la que un grupo de jóvenes resiste una invasión soviética a Estados Unidos."],
+["Danko: Calor Rojo","Película de 1988 con Arnold Schwarzenegger como un policía soviético."],
+["Un Ruso en Nueva York","Comedia de 1984 con Robin Williams como un músico soviético que decide quedarse en Estados Unidos."],
+["La Muerte de Stalin","Comedia de 2017 sobre la lucha por el poder tras la muerte de Stalin."],
+["El Topo","Película de 2011 sobre espías británicos que buscan a un agente doble soviético."],
+["Atómica","Película de 2017 con Charlize Theron como espía en Berlín, al final de la Guerra Fría."],
+["Indiana Jones y el Reino de la Calavera de Cristal","Película de 2008 con villanos soviéticos, entre ellos Cate Blanchett."],
+["Rambo III","Película de 1988 en la que Rambo pelea contra tropas soviéticas en Afganistán."],
+["La Guerra de Charlie Wilson","Película de 2007 con Tom Hanks sobre la ayuda a Afganistán durante la invasión soviética."],
+["El Señor de la Guerra","Película de 2005 con Nicolas Cage como traficante de armas que aprovecha los arsenales de la caída de la Unión Soviética."],
+["Muñeca Rusa","Serie de Netflix (2019); el título alude a las muñecas matrioska rusas."],
+["El Cascanueces y los Cuatro Reinos","Película de Disney (2018) inspirada en el ballet de Tchaikovsky."],
+["Sombra y Hueso","Serie de Netflix (2021) de fantasía ambientada en un mundo inspirado en la Rusia imperial."],
+["Espías como Nosotros","Comedia de 1985 con Chevy Chase y Dan Aykroyd como espías improvisados en plena Guerra Fría."]
+];
+
+const THEMES = { oriente: TITLES_ORIENTE, rusia: TITLES_RUSIA };
+let TITLES = TITLES_ORIENTE;
+
+let TEAMS=2, ROUNDS=5, turnIndex=0, remainingCards=[], timerInterval=null, currentCard=['',''];
 
 function changeVal(kind, delta){
   if(kind==='teams'){
@@ -226,6 +310,7 @@ function show(id){
 }
 
 function startGame(){
+  TITLES = THEMES[document.getElementById('themeSel').value];
   refillBag();
   turnIndex=0;
   show('turnScreen');
@@ -243,11 +328,13 @@ function renderTurn(){
   document.getElementById('stageTimer').classList.add('hidden');
   document.getElementById('actionsPreDraw').classList.remove('hidden');
   document.getElementById('actionsCard').classList.add('hidden');
+  document.getElementById('actionsTimer').classList.add('hidden');
 }
 
 function drawTitle(){
   if(remainingCards.length===0) refillBag();
   const [title, detail] = remainingCards.pop();
+  currentCard = [title, detail];
   document.getElementById('titleWord').textContent = title;
   document.getElementById('titleDetail').textContent = detail;
   document.getElementById('stagePreDraw').classList.add('hidden');
@@ -260,6 +347,8 @@ function beginTimer(){
   document.getElementById('stageCard').classList.add('hidden');
   document.getElementById('stageTimer').classList.remove('hidden');
   document.getElementById('actionsCard').classList.add('hidden');
+  document.getElementById('actionsTimer').classList.remove('hidden');
+  document.getElementById('timerTitle').textContent = currentCard[0];
   let secs=60;
   updateTimerText(secs);
   timerInterval=setInterval(()=>{
@@ -277,17 +366,20 @@ function updateTimerText(secs){
   document.getElementById('timerText').textContent = m+':'+String(s).padStart(2,'0');
 }
 
-function onTimeUp(){
+function onTimeUp(early){
+  clearInterval(timerInterval);
+  document.getElementById('timeUpTitle').textContent = early===true ? '¡Terminaron antes!' : '¡Se acabó el tiempo!';
+  document.getElementById('revealTitle').textContent = currentCard[0];
+  document.getElementById('revealDetail').textContent = currentCard[1];
   turnIndex++;
-  if(turnIndex >= TEAMS*ROUNDS){
-    show('endScreen');
-    return;
-  }
-  document.getElementById('nextTeamLabel').textContent = 'Le toca a Equipo ' + currentTeam();
+  const last = turnIndex >= TEAMS*ROUNDS;
+  document.getElementById('nextTeamLabel').textContent = last ? 'Fue el último turno.' : 'Le toca a Equipo ' + currentTeam();
+  document.getElementById('nextBtn').textContent = last ? 'Ver final' : 'Continuar';
   show('timeUpScreen');
 }
 
 function nextTurn(){
+  if(turnIndex >= TEAMS*ROUNDS){ show('endScreen'); return; }
   show('turnScreen');
   renderTurn();
 }
