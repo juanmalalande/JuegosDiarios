@@ -102,6 +102,7 @@ select{ width:100%; padding:14px 16px; border-radius:14px; border:1px solid var(
     <select id="themeSel">
       <option value="oriente">Medio Oriente y mundo árabe</option>
       <option value="rusia">URSS (Unión Soviética)</option>
+      <option value="espana">España</option>
     </select>
   </div>
 
@@ -277,7 +278,49 @@ const TITLES_RUSIA = [
 ["Espías como Nosotros","Comedia de 1985 con Chevy Chase y Dan Aykroyd como espías improvisados en plena Guerra Fría."]
 ];
 
-const THEMES = { oriente: TITLES_ORIENTE, rusia: TITLES_RUSIA };
+const TITLES_ESPANA = [
+["La Casa de Papel","Serie (2017) sobre un grupo de ladrones con máscaras que asalta la Casa de la Moneda; éxito mundial en Netflix."],
+["Élite","Serie de Netflix (2018) sobre un colegio de chicos ricos y un crimen."],
+["Las Chicas del Cable","Serie de Netflix (2017) sobre cuatro mujeres que trabajan en una compañía de teléfonos en los años 20."],
+["El Internado","Serie de misterio (2007) en un colegio aislado en medio del bosque."],
+["Física o Química","Serie (2008) sobre adolescentes en un instituto."],
+["Vis a Vis","Serie (2015) sobre una cárcel de mujeres."],
+["Sky Rojo","Serie de Netflix (2021) sobre tres mujeres que huyen de sus captores."],
+["Velvet","Serie (2014) ambientada en unas galerías de moda de los años 50 y 60."],
+["El Ministerio del Tiempo","Serie (2015) sobre una unidad secreta que viaja por la historia."],
+["Aquí no Hay Quien Viva","Comedia (2003) sobre los vecinos de un edificio."],
+["La que se Avecina","Comedia (2007) sobre los vecinos de una urbanización."],
+["Los Protegidos","Serie (2010) sobre chicos con superpoderes."],
+["Cuéntame Cómo Pasó","Serie (2001) sobre una familia a lo largo de distintas décadas de la historia reciente."],
+["Machos Alfa","Serie de Netflix (2022) sobre hombres que se cuestionan sus conductas."],
+["Toy Boy","Serie de Netflix (2019) sobre un stripper acusado de homicidio."],
+["Fariña","Serie (2018) sobre el narcotráfico en Galicia."],
+["Los Otros","Película de terror (2001) dirigida por Alejandro Amenábar, con Nicole Kidman."],
+["El Laberinto del Fauno","Coproducción hispano-mexicana (2006) de Guillermo del Toro, ambientada en la posguerra española."],
+["Mar Adentro","Película de 2004 que ganó el Oscar a mejor película extranjera."],
+["Todo sobre mi Madre","Película de Pedro Almodóvar (1999) que ganó el Oscar a mejor película extranjera."],
+["Volver","Película de Almodóvar (2006) con Penélope Cruz."],
+["Hable con Ella","Película de Almodóvar (2002) que ganó el Oscar al mejor guion original."],
+["Mujeres al Borde de un Ataque de Nervios","Comedia de Almodóvar de 1988."],
+["La Piel que Habito","Thriller de Almodóvar (2011) con Antonio Banderas."],
+["Dolor y Gloria","Película de Almodóvar (2019) con Antonio Banderas, nominada al Oscar."],
+["Los Amantes Pasajeros","Comedia de Almodóvar (2013) ambientada en un avión."],
+["Abre los Ojos","Thriller de Amenábar (1997); tuvo un remake estadounidense."],
+["El Orfanato","Película de terror (2007) producida por Guillermo del Toro."],
+["REC","Película de terror (2007) filmada como si fuera un video casero."],
+["Celda 211","Película (2009) sobre un guardia atrapado en medio de un motín en una cárcel."],
+["Ágora","Película de Amenábar (2009) con Rachel Weisz, ambientada en el Egipto romano."],
+["Lo Imposible","Película (2012) sobre una familia que sobrevive al tsunami de 2004."],
+["La Sociedad de la Nieve","Película de Netflix (2023) sobre el accidente aéreo en los Andes en 1972."],
+["El Hoyo","Película de Netflix (2019) de ciencia ficción y terror ambientada en una cárcel vertical."],
+["Los Lunes al Sol","Película (2002) sobre un grupo de amigos desempleados."],
+["Ocho Apellidos Vascos","Comedia (2014) con enorme éxito de taquilla en España."],
+["Tres Metros sobre el Cielo","Película romántica (2010) muy popular entre adolescentes."],
+["Perdiendo el Norte","Comedia (2015) sobre dos jóvenes que emigran a Alemania."],
+["La Isla Mínima","Thriller policial (2014) ambientado en los años 80, entre marismas."]
+];
+
+const THEMES = { oriente: TITLES_ORIENTE, rusia: TITLES_RUSIA, espana: TITLES_ESPANA };
 let TITLES = TITLES_ORIENTE;
 
 let TEAMS=2, ROUNDS=5, turnIndex=0, remainingCards=[], timerInterval=null, currentCard=['',''];

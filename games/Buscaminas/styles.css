@@ -1,0 +1,110 @@
+/* ---------- Tokens (editá acá los colores) ---------- */
+:root {
+  --tinta: #17402F;
+  --hoja: #2E9B5F;
+  --sol: #FFC93C;
+  --tomate: #FF5A47;
+  --rosa: #FFA8CF;
+  --cielo: #7CCBFF;
+  --menta: #DDF5CF;
+  --pozo: #FFF1B8;
+  --n: 9;
+  --celda: min(40px, calc((100vw - 64px) / var(--n)));
+  --n1: #1d4ed8; --n2: #15803d; --n3: #dc2626; --n4: #6d28d9;
+  --n5: #92400e; --n6: #0e7490; --n7: #17402F; --n8: #6b7280;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px;
+  background: var(--menta) radial-gradient(circle at 12% 18%, var(--rosa) 0 70px, transparent 71px),
+              radial-gradient(circle at 90% 85%, var(--cielo) 0 90px, transparent 91px);
+  color: var(--tinta); font-family: "Nunito", system-ui, sans-serif; font-weight: 600;
+}
+.ventana {
+  background: var(--sol); border: 3px solid var(--tinta); border-radius: 28px;
+  box-shadow: 8px 8px 0 var(--tinta); padding: 20px; max-width: 100%;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+.cabecera { text-align: center; }
+h1 { margin: 0; font: 400 clamp(1.8rem, 6vw, 2.6rem)/1 "Bagel Fat One", "Nunito", sans-serif; letter-spacing: .01em; }
+.mascota { display: inline-block; transform: rotate(-12deg); }
+.info { margin: 8px 0 0; font-weight: 800; }
+.panel { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
+.visor {
+  font: 400 1.6rem/1 "Bagel Fat One", sans-serif; background: var(--tinta); color: var(--sol);
+  padding: 6px 12px; border-radius: 14px; min-width: 76px; text-align: center;
+}
+.boton {
+  font: 800 .95rem "Nunito", sans-serif; color: var(--tinta); background: #fff; text-decoration: none;
+  border: 3px solid var(--tinta); border-radius: 999px; padding: 8px 14px; cursor: pointer;
+  box-shadow: 3px 3px 0 var(--tinta); transition: transform .08s, box-shadow .08s;
+}
+.boton:active, .boton[aria-pressed="true"] { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--tinta); background: var(--rosa); }
+.boton.principal { background: var(--tomate); color: #fff; }
+:focus-visible { outline: 3px dashed var(--tomate); outline-offset: 3px; }
+
+.marco { background: var(--tinta); padding: 8px; border-radius: 18px; max-width: 100%; overflow: auto; }
+.tablero { display: grid; grid-template-columns: repeat(var(--n), var(--celda)); gap: 3px; }
+.celda {
+  width: var(--celda); height: var(--celda); padding: 0; cursor: pointer; position: relative;
+  font: 400 calc(var(--celda) * .62)/1 "Bagel Fat One", sans-serif;
+  background: var(--hoja); border: 0; border-radius: 28%;
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,.25);
+}
+.celda:hover:not(.abierta) { background: #38b270; }
+.celda.abierta { background: var(--pozo); box-shadow: none; cursor: default; }
+.celda.bandera::after { content: "🌼"; font-size: calc(var(--celda) * .55); }
+.celda.mina::after { content: "🐛"; font-size: calc(var(--celda) * .55); }
+.celda.mina { background: var(--rosa); box-shadow: none; }
+.celda.boom { background: var(--tomate); }
+.celda.falla { background: var(--cielo); }
+.celda[data-n="1"] { color: var(--n1); } .celda[data-n="2"] { color: var(--n2); }
+.celda[data-n="3"] { color: var(--n3); } .celda[data-n="4"] { color: var(--n4); }
+.celda[data-n="5"] { color: var(--n5); } .celda[data-n="6"] { color: var(--n6); }
+.celda[data-n="7"] { color: var(--n7); } .celda[data-n="8"] { color: var(--n8); }
+
+.pie { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; text-align: center; }
+.ayuda { flex-basis: 100%; margin: 0; font-size: .8rem; max-width: 46ch; }
+
+/* ---------- Pop up ---------- */
+.popup {
+  border: 3px solid var(--tinta); border-radius: 28px; background: var(--rosa); color: var(--tinta);
+  box-shadow: 8px 8px 0 var(--tinta); padding: 26px 22px 22px; max-width: min(92vw, 420px); text-align: center;
+}
+.popup::backdrop { background: rgba(23, 64, 47, .55); }
+.popup h2 { margin: 0 0 6px; font: 400 2rem/1.05 "Bagel Fat One", sans-serif; }
+.popup p { margin: 6px 0; }
+.barra { font-size: 1.3rem; letter-spacing: 2px; }
+.proximo { font-size: .85rem; }
+.compartir { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+.cerrar { position: absolute; top: 10px; right: 12px; background: none; border: 0; font-size: 1.2rem; cursor: pointer; color: var(--tinta); }
+
+/* ---------- Vista clásica de Windows ---------- */
+body.classic { background: #008080; font-family: Tahoma, "MS Sans Serif", Arial, sans-serif; font-weight: 400; }
+.classic .ventana { background: #c0c0c0; border: 0; border-radius: 0; box-shadow: inset -2px -2px #808080, inset 2px 2px #fff, 1px 1px 0 #000; padding: 10px; gap: 8px; }
+.classic .cabecera { width: 100%; background: #000080; color: #fff; text-align: left; padding: 3px 6px; margin: -4px -4px 0; width: calc(100% + 8px); }
+.classic h1 { font: 700 .85rem Tahoma, Arial, sans-serif; display: inline; }
+.classic h1 br { display: none; }
+.classic .mascota { transform: none; }
+.classic .info { color: #000; background: #c0c0c0; margin: 8px 0 0; font-weight: 400; }
+.classic .cabecera .info { display: none; }
+.classic .visor { background: #000; color: #f00; font: 700 1.6rem "Courier New", monospace; border-radius: 0; border: 0; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; min-width: 60px; }
+.classic .boton { font: 400 .8rem Tahoma, Arial, sans-serif; background: #c0c0c0; border: 0; border-radius: 0; padding: 5px 10px; box-shadow: inset -1px -1px #000, inset 1px 1px #fff, inset -2px -2px #808080; }
+.classic .boton:active, .classic .boton[aria-pressed="true"] { box-shadow: inset 1px 1px #000, inset -1px -1px #fff, inset 2px 2px #808080; transform: none; background: #c0c0c0; }
+.classic .marco { background: #c0c0c0; border-radius: 0; padding: 0; box-shadow: inset 2px 2px #808080, inset -2px -2px #fff; border: 3px solid transparent; }
+.classic .tablero { gap: 0; }
+.classic .celda { border-radius: 0; background: #c0c0c0; font: 700 calc(var(--celda) * .6)/1 "Courier New", monospace; box-shadow: inset -2px -2px #808080, inset 2px 2px #fff; }
+.classic .celda:hover:not(.abierta) { background: #c0c0c0; }
+.classic .celda.abierta, .classic .celda.mina, .classic .celda.falla { background: #c0c0c0; box-shadow: inset 1px 1px #808080; border: 0; }
+.classic .celda.boom { background: #f00; }
+.classic .celda.bandera::after { content: "🚩"; }
+.classic .celda.mina::after { content: "💣"; }
+.classic .celda[data-n="1"] { color: #0000ff; } .classic .celda[data-n="2"] { color: #008000; }
+.classic .celda[data-n="3"] { color: #ff0000; } .classic .celda[data-n="4"] { color: #000080; }
+.classic .celda[data-n="5"] { color: #800000; } .classic .celda[data-n="6"] { color: #008080; }
+.classic .celda[data-n="7"] { color: #000; }    .classic .celda[data-n="8"] { color: #808080; }
+.classic .popup { background: #c0c0c0; border: 0; border-radius: 0; box-shadow: inset -2px -2px #808080, inset 2px 2px #fff, 1px 1px 0 #000; font-family: Tahoma, Arial, sans-serif; font-weight: 400; }
+.classic .popup h2 { font: 700 1.2rem Tahoma, Arial, sans-serif; }
+.classic .boton.principal { color: #000; }
+
+@media (prefers-reduced-motion: reduce) { .boton { transition: none; } }
