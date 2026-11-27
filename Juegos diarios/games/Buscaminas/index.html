@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buscaminas del Bosque · un tablero por día</title>
+  <meta name="description" content="Un solo tablero por día, más difícil cada día. Se resetea los lunes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="ventana">
+    <header class="cabecera">
+      <h1><span class="mascota" aria-hidden="true">🍄</span> Buscaminas<br>del Bosque</h1>
+      <a href=""juegos diarios/index""><p>Volver</p></a>
+      <p id="info" class="info"></p>
+    </header>
+
+    <section class="panel" aria-label="Estado de la partida">
+      <output id="bichos" class="visor" title="Bichos sin marcar">000</output>
+      <button id="btnBandera" class="boton" aria-pressed="false" title="Modo bandera (también: click derecho)">🌼 Bandera</button>
+      <output id="reloj" class="visor" title="Tiempo">000</output>
+    </section>
+
+    <div class="marco"><div id="tablero" class="tablero" role="grid" aria-label="Tablero"></div></div>
+
+    <footer class="pie">
+      <button id="btnClasico" class="boton" aria-pressed="false">🖥️ Vista clásica</button>
+      <button id="btnResultado" class="boton" hidden>Ver resultado</button>
+      <p class="ayuda">Click para despejar · click derecho o 🌼 para marcar · click en un número para despejar alrededor.</p>
+    </footer>
+  </main>
+
+  <dialog id="resultado" class="popup">
+    <h2 id="rTitulo"></h2>
+    <p id="rDetalle"></p>
+    <p id="rBarra" class="barra" aria-hidden="true"></p>
+    <p id="rProximo" class="proximo"></p>
+    <div class="compartir">
+      <button id="btnShare" class="boton principal">Compartir</button>
+      <a id="lnkWa" class="boton" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="lnkX" class="boton" target="_blank" rel="noopener">X</a>
+      <a id="lnkFb" class="boton" target="_blank" rel="noopener">Facebook</a>
+      <button id="btnCopiar" class="boton">Copiar</button>
+    </div>
+    <button id="btnCerrar" class="cerrar" aria-label="Cerrar">✕</button>
+  </dialog>
+
+  <script src="game.js"></script>
+</body>
+</html>
